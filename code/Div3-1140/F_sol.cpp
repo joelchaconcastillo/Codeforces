@@ -3,16 +3,16 @@
 #include <queue>
 using namespace std;
 
-// Modelo (supuesto, confirmar con el enunciado):
-//  - Salto normal:      u -> v   si h[v] <= h[u]                       (cuesta 1)
-//  - Salto con rebote:  u -> v -> k  si h[v] <= h[u] y h[k] <= 2*h[u] - h[v]  (cuesta 1)
-//  - Vertices y s vienen 1-indexados; se imprime la distancia minima o -1.
+// Model (assumed, check against the statement):
+//  - Normal jump:  u -> v       if h[v] <= h[u]                          (cost 1)
+//  - Bounce jump:  u -> v -> k  if h[v] <= h[u] and h[k] <= 2*h[u] - h[v]  (cost 1)
+//  - Vertices and s are 1-indexed; print the min distance or -1.
 
 void solve(){
     int n, m, s;
     cin >> n >> m >> s;
-    s--;                                   // s tambien es 1-indexado
-    vector<long long> h(n);                // long long: 2*h[u] puede pasar de INT_MAX
+    s--;                                   // s is 1-indexed too
+    vector<long long> h(n);                // long long: 2*h[u] can exceed INT_MAX
     for(auto &hi : h) cin >> hi;
     vector<vector<int>> adj(n);
     for(int i = 0; i < m; i++){
@@ -22,8 +22,8 @@ void solve(){
         adj[u].push_back(v);
         adj[v].push_back(u);
     }
-    // Vecinos ordenados por altura: los k validos para un rebote en v
-    // son siempre un prefijo de adj[v] (h[k] <= umbral).
+    // Neighbors sorted by height: the valid k's for a bounce on v
+    // are always a prefix of adj[v] (h[k] <= threshold).
     for(auto &l : adj)
         sort(l.begin(), l.end(), [&](int a, int b){ return h[a] < h[b]; });
 
@@ -35,19 +35,19 @@ void solve(){
     while(!q.empty()){
         int u = q.front(); q.pop();
         for(int v : adj[u]){
-            if(h[v] > h[u]) continue;      // no se puede saltar hacia arriba
+            if(h[v] > h[u]) continue;      // cannot jump upwards
 
-            // Salto normal: solo la PRIMERA vez que llegamos a v (BFS).
+            // Normal jump: only the FIRST time we reach v (BFS).
             if(dist[v] == -1){
                 dist[v] = dist[u] + 1;
                 q.push(v);
             }
 
-            // Rebote en v: avanzamos el puntero perezoso de v mientras
-            // el siguiente vecino quepa bajo el umbral 2*h[u] - h[v].
-            // Como el BFS saca los u en orden de distancia, el primer u que
-            // "abre" a un k le da la distancia minima. ptr[v] nunca retrocede,
-            // asi cada arista se recorre una sola vez en total.
+            // Bounce on v: advance v's lazy pointer while the next
+            // neighbor fits under the threshold 2*h[u] - h[v].
+            // BFS pops u in distance order, so the first u that "opens"
+            // a k gives it the min distance. ptr[v] never moves back,
+            // so each edge is scanned only once in total.
             long long lim = 2 * h[u] - h[v];
             while(ptr[v] < (int)adj[v].size() && h[adj[v][ptr[v]]] <= lim){
                 int k = adj[v][ptr[v]++];
