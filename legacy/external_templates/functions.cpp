@@ -1,9 +1,9 @@
 /*
    author: Diego Mansilla
-	### INDICE ###
+	### INDEX ###
 	* TEMPLATE 
-		- Librerias
-		- Procesamiento de input
+		- Libraries
+		- Input processing
 		- Shorcuts ( #define )
 	* UTILITIES
 		- getchar_unlocked
@@ -26,12 +26,12 @@
 			 Generalized lucas theorem
 		- gcd & lcm ( recursive ) 								O( log n )
 		- extended gcd											O( log n )
-		- josephus												//REVISAR !!
+		- josephus												//REVIEW !!
 		- phi 													O( sqrt n )
-		- factorizacion prima
+		- prime factorization
 			- Deterministc 										O( sqrt n )
 			- Probabilistic ( Pollard Rho ) 
-		- Teorema chino del resto
+		- Chinese remainder theorem
 		- FFT fast fourier transformation 
 		- Karatsuba 
 	* DP
@@ -40,9 +40,9 @@
 		- Coin Change											O( nV )
 		- Edit Distance											O( nm )
 		- Max 1D Range Sum										O( n )
-		- Table additive 2D , 3D ( Cuentita )					O( n^2 , n^3 )
+		- Table additive 2D , 3D ( prefix sums )					O( n^2 , n^3 )
 		- Subset Sum											O( S*n )
-		- DP over digits( dp peligro o bool peligro )			O( digits )//
+		- DP over digits( tricky dp or tricky bool )			O( digits )//
 		- Longest increasing subsequence ( LIS )				O( nlogn )//
 		- Value Spected
 		- DP in dag
@@ -100,22 +100,22 @@
 		- Sliding RMQ
 		- Sqrt Decomposition 									O( n*sqrt(n) + q*sqrt(n) )
 		- MergeSort												O( nlogn )
-		- CountInversions										O( nlogn^2 ) y O( nlogn ) 
+		- CountInversions										O( nlogn^2 ) and O( nlogn ) 
 		- Treap( Roy - Emaxx )									O( logn )
-		- Bit 1D y 2D + Dquery 									O( log( n ) )
-	* GEOMETRIA COMPUTACIONAL
-		- Version Resumida
+		- Bit 1D and 2D + Dquery 									O( log( n ) )
+	* COMPUTATIONAL GEOMETRY
+		- Short version
 		- Long double Version
 			- arg get_angle norm unit cross dot area dist isParallel lineIntersection 
 			- Bis distPointLine CircumscribedCircle InscribedCircle TangentLineThroughPoint  
 			- CircleThroughAPointAndTangentToALineWithRadius CircleTangentToTwoLinesWithRadius 
 			- CircleTangentToTwoDisjointCirclesWithRadius area pointInPoly
-		- Representacion Implicita y Vectorial de Lineas
-		- Version de Roy
+		- Implicit and vector representation of lines
+		- Roy's version
 		 	- dist cross dot area areaHeron circumradius areaHeron circumradius between onSegment 
 		 	- intersects sameLine isParallel lineIntersection circumcenter isConvex area pointInPoly 
-		 	- TEOREMA DE PICK  ConvexHull isInConvex(log n) isInConvex SMALLEST ENCLOSING CIRCLE O(n) 
-		 	- CLOSEST PAIR OF POINTS INTERSECCION DE CIRCULOS circleCircleIntersection LINEA AB vs CIRCULO (O, r) 
+		 	- PICK'S THEOREM  ConvexHull isInConvex(log n) isInConvex SMALLEST ENCLOSING CIRCLE O(n) 
+		 	- CLOSEST PAIR OF POINTS CIRCLE INTERSECTION circleCircleIntersection LINE AB vs CIRCLE (O, r) 
 		 	- lineCircleIntersection CircumscribedCircle InscribedCircle TangentLineThroughPoint 
 		 	- TangentLineThroughPoint CircleThroughAPointAndTangentToALineWithRadius 
 		 	- CircleTangentToTwoLinesWithRadius CircleTangentToTwoDisjointCirclesWithRadius 
@@ -123,9 +123,9 @@
 			- Spherical Geometry
 			- Rotation Matrix
 		- sweep line
-			- Union de Intervalos
+			- Union of intervals
 			- Largest empty Rectangle
-			- agregar closest pair
+			- add closest pair
 	*JAVA TEMPLATE
 	* OTHERS
 		- Perfect Hashing
@@ -135,14 +135,14 @@
 		- Sudoku
 		- Count Digits
 		- Roman Numbers ( arabic to roman )
-		- union de intervalos
+		- union of intervals
 		- TERNARY SEARCH
 		- ConvexHull Trick
 		- BAIRSTOW METHOD AND POLYNOMIALS
 		- Big num ( by chen )
-		- (agregar) compresion de coordenadas
-		- (agregar) calculadora - EQUIVALENCE ACM 5872
-		- (agregar) polinomios de varias variables - Equivalence
+		- (to add) coordinate compression
+		- (to add) calculator - EQUIVALENCE ACM 5872
+		- (to add) multivariate polynomials - Equivalence
 		- TWO POINTERS
 		- GRUNDY NUMBERS
 */
@@ -191,7 +191,7 @@ using namespace std;
 #define fi first
 #define se second
 
-#define test() cerr << "hola que hace ?" << endl;
+#define test() cerr << "hey, what are you doing?" << endl;
 #define DEBUG( x ) cerr <<  #x << "=" << x << endl;
 #define DEBUG2( x , y ) cerr << #x << "=" << x << " " << #y << "=" << y << endl;
 
@@ -213,7 +213,7 @@ int main(){
 ###################################################################
 ################# UTILITIES #######################################
 ###################################################################
-// 1 millon de enteros = 4 mb
+// 1 million ints = 4 mb
 // 1mb = 1024 K
 ################# GETCHAR_UNLOCKED #######################################
 #define getcx getchar_unlocked
@@ -235,16 +235,16 @@ inline void read(int &number) {
 freopen("input.txt", "r", stdin);
 freopen("output.txt", "w", stdout);
 #-----------------------------------------------------------------#
-#################### TOI y TOS #######################################
-// Obs a veces es mejor hacer un while en lugar de transformar a cadena
+#################### TOI and TOS #######################################
+// Note: sometimes a while loop is better than converting to a string
 ll toi(string s){istringstream is(s);ll x;is>>x;return x;}
 string tos(ll t){stringstream st; st<<t;return st.str();}
 //( transform( all(t) , t.begin() , ::tolower );
 #-----------------------------------------------------------------#
 ########################## SYNC #################################
-// Para acelerar la lectura de strings cuando se usa cin
+// To speed up reading strings when using cin
 /*
-	Experimentalmente con cadenas
+	Experimental results with strings
 	LOCAL COMPILER
 	scanf	cin + sync	cin 
  n = 10^7			
@@ -253,9 +253,9 @@ string tos(ll t){stringstream st; st<<t;return st.str();}
 	0.017		0.024	0.202
  n = 10^5			
  	0.002		0.003	0.031
-// Probar con diversos jueces Timus , Codeforces , SPOJ etc .
+// Try on several judges: Timus, Codeforces, SPOJ, etc.
 */
-// Probar con io::sync_with_stdio(false);
+// Try with io::sync_with_stdio(false);
 #define sync ios_base::sync_with_stdio(false);
 ios_base::sync_with_stdio(false);
 #-----------------------------------------------------------------#
@@ -267,7 +267,7 @@ ios_base::sync_with_stdio(false);
 ########################## FAST EXPONENTIATION ##################################
 // Simple version O( log(n) ) - iterative
 // UVA 374 - Big Mod
-// agregar version recursiva
+// add recursive version
 ll pow( ll a , ll b , ll c ){
     ll ans = 1;	
     while( b ){
@@ -277,7 +277,7 @@ ll pow( ll a , ll b , ll c ){
     }	
     return ans;
 }
-// Inverse modular de t es pow( t ,MOD - 2 ,  MOD )
+// Modular inverse of t is pow( t ,MOD - 2 ,  MOD )
 // http://chococontest.wordpress.com/category/inverso-modular/
 
 ll mod_inv( ll numa , ll mod ){	return pow( numa , mod - 2 , mod );	}
@@ -314,7 +314,7 @@ ull pow( ull a , ull b , ull c ){
 ######################### PRIMALITY TEST ##################################
 
 //	Simple - Deterministic ( O( sqrt(num) ) )
-// UVA 10924 - Prime Words ... cuidado considera primo el 1 (buscar otro probl)
+// UVA 10924 - Prime Words ... careful: it treats 1 as prime (look for another problem)
 bool isPrime( int n ){
 	if( n == 1 ) return 0;
 	for( int i = 2 ; i * i <= n ; ++ i )
@@ -333,9 +333,9 @@ bool isPrime( int n )
 ####################### Miller-Rabin ####################################
 
 // Prime Gap http://en.wikipedia.org/wiki/Prime_gap  O( ln(n)^2 )
-// By Chen : Test de primalidad para numeros grandes O(it*log(n)^3)
+// By Chen : Primality test for large numbers O(it*log(n)^3)
 
-////////// Version 1 para n <= 10^9
+////////// Version 1 for n <= 10^9
 
 int pow( int a , int b , int c ){
     int ans = 1;	
@@ -362,7 +362,7 @@ bool miller(ll p, int it = 10){
 	}
 	return 1;
 }
-///// Version 2 con multiplicaciones eficientes( falta analizar ^^ )
+///// Version 2 with efficient multiplication ( still to analyze ^^ )
 
 ll mulmod(ll a, ll b, ll c){
 	ll x = 0, y = a % c;
@@ -481,12 +481,12 @@ for(int i=3; i*i<=MAXN; i+=2)
 
 ################## SIEVE O(n) #########################################
 
-//Falta agregar factorizacion con la criba
-// Comentarios generales :
-// p[i] para 0 < i indiva el valor del primo i-esimo 
-//	Ejm : p[1] = 2 , p[2] = 3 ....
-// A[i] indica que el menor factor primo de i es el primo A[i] - esimo 
-//	Ejm: si 15 = 3*5 , entonces A[12] = 2 porque el menor factor primo de 12 es 3 y 3 es el 2do primo
+//TODO: add factorization using the sieve
+// General notes:
+// p[i] for 0 < i gives the value of the i-th prime 
+//	E.g.: p[1] = 2 , p[2] = 3 ....
+// A[i] means the smallest prime factor of i is the A[i]-th prime 
+//	E.g.: if 15 = 3*5, then A[12] = 2 because the smallest prime factor of 12 is 3 and 3 is the 2nd prime
 #define MAXN 100000
 int A[MAXN + 1], p[MAXN + 1], pc = 0;  
 void sieve()  
@@ -499,7 +499,7 @@ void sieve()
 } 
 #-----------------------------------------------------------------# 
 
-######################## funcion PHI de euler ###################################
+######################## Euler's PHI function ###################################
 
 #define MAXN 10000
 int phi[MAXN + 1]
@@ -534,15 +534,15 @@ for (int i = 2; i <= MAXN; i++ ){
 	C( n , k ) = C( n - 1 , k - 1 ) + C( n - 1 , k ) , C( n , n ) = C( n , 0 ) = 1
  	C( n , k ) = n!/(k!*(n-k)!)
  	C( n , k ) = C( n , n - k )
- 	Propiedad 
-		Sumatoria ( n , i )  0 <= i <= n = 2^n
+ 	Property 
+		Sum ( n , i )  0 <= i <= n = 2^n
 	 F( n ) = n * F( n - 1 ) = n! , F[0] = 1
 	 FP( n ) = 1/F(n) = ( n + 1 )/[ F( n ) * ( n + 1 ) ] = ( n + 1 )/ F( n + 1 ) = ( n + 1 )*FP( n + 1 ) 
 */
 //Multiplicative formula
-// Complejidad O( n/2 )
+// Complexity O( n/2 )
 // UVA 369 - Combinations
-// Muy buena version para hallar valores exactos del comb
+// Very good version to get exact values of comb
 ll comb( int n , int k )
 {
     if( k > n - k ) k = n - k;
@@ -551,8 +551,8 @@ ll comb( int n , int k )
     return C;
 }
 //Recursive formula
-// Complejidad O( n^2 )
-// Muy buena version para hallar muchos querys
+// Complexity O( n^2 )
+// Very good version for many queries
 #define N 100
 
 ll C[ N + 5 ][ N + 5 ];
@@ -564,8 +564,8 @@ void init( int n ){
             C[ i ][ j ] = ( C[ i - 1 ][ j ] + C[ i - 1 ][ j - 1 ] );
 }
 //Factorial formula
-// Version muy util para hallar C( n , m ) % MOD
-// Version muy eficiente con inverso modular , n  , m <= 10^6
+// Very useful version to compute C( n , m ) % MOD
+// Very efficient version with modular inverse , n  , m <= 10^6
 // 3412 TJU
 #define N 10000
 #define MOD 1000000007LL
@@ -594,8 +594,8 @@ void init(){
 }
 // Lucas Teorem 
 //http://en.wikipedia.org/wiki/Lucas'_theorem
-// Cuando n y m son grandes y se pide comb(n,m)%MOD, donde MOD es un numero primo, se puede usar el Teorema de Lucas.
-// explicar lucas
+// When n and m are large and comb(n,m)%MOD is asked, where MOD is prime, Lucas' theorem can be used.
+// explain lucas
 ll comb( ll n, ll k ){
 	ll ans = 1;
     while( n > 0 ){
@@ -717,9 +717,9 @@ int main(){
 //http://en.wikipedia.org/wiki/Multinomial_theorem
 ########################## GCD & LCM #################################
 
-/// FALTA Implementar version iterativa del GCD
-/// Complejidad O(log(n)) n = max(a,b)
-// Elemento neutro del GCD == 0  si y solo si gcd( 0 , x ) = gcd( x , 0 ) = x 
+/// TODO: implement iterative version of GCD
+/// Complexity O(log(n)) n = max(a,b)
+// Identity element of GCD == 0  iff gcd( 0 , x ) = gcd( x , 0 ) = x 
 
 ll GCD( ll a , ll b ){
 	if(b == 0) return a;
@@ -730,7 +730,7 @@ ll lcm( ll a, ll b){
 	return a*b/GCD( a,  b );
 }
 /// LCM(a1,a2,...ak) = LCM(a1,LCM(a2,a3,...,ak)) = LCM(a1,LCM(a2,LCM(a3,a4,..ak)))
-/// ANalogamente para el GCD
+/// Same for GCD
 
 ll LCM( ll a , ll b , ll c ){
 	return lcm(a,lcm(b,c));	
@@ -773,16 +773,16 @@ int joseph (int n, int k) {
 	return res + 1;
 }
 
-//Falta analizar :(
-//agregar version nlogn
+//Still to analyze :(
+//add nlogn version
 int survivor(int num, int k ){
 	int s,i;     
 	for ( int s = 0 , i = 1 ; i <= num ; ++i ) s = ( s + k )%i;
 	return ( s + 1 );
 }
-// Semantica
-//Retorna el indice  (0-based) del sobreviviente # i  1 <= i <= n del Josephus Problem con tama\F1o inicial n y 
-// saltos cada k  
+// Semantics
+//Returns the index (0-based) of survivor # i  1 <= i <= n of the Josephus Problem with initial size n and 
+// steps of k  
 // http://user.math.uzh.ch/halbeisen/publications/pdf/jos.pdf
 int J( int n , int k , int i )
 {
@@ -798,9 +798,9 @@ int J( int n , int k , int i )
 }
 // J( n , 2 , n ) = 2( n - 2^( ceil(log2(n)) ) )
 #-----------------------------------------------------------------#
-######################## funcion PHI de euler ###################################
+######################## Euler's PHI function ###################################
 
-// F( n ) = n * Prod ( 1 - 1/p ) tal que p|n 
+// F( n ) = n * Prod ( 1 - 1/p ) such that p|n 
 // Euler's totient or phi function, f(n) is an arithmetic function that counts the number of positive integers less than or equal to n that 
 // are relatively prime to n. That is, if n is a positive integer, then f(n) is the number of integers k in the range 1 = k = n for which gcd(n, k) = 1.
 //A000010		 Euler totient function phi(n): count numbers <= n and prime to n. 
@@ -834,10 +834,10 @@ vi f( unsigned int n ){
 }
 ##################################  Pollard Rho ####################################################
 // Probabilistic
-/// el algoritmo asume que num tiene al menos dos factores
-// falta analizar la complejidad
+/// the algorithm assumes num has at least two factors
+// complexity still to analyze
 
-// para n <= 10^9 o simplemente n^2 este entre en long long
+// for n <= 10^9, or simply n^2 fits in long long
 typedef vector< int > vi;
 typedef vector< vi > vvi;
 
@@ -917,7 +917,7 @@ struct Pollard_Rho
 		q = num;
 		factor( num );
 		sort( all(v) );
-		if( v.empty() ) // primos o 1 
+		if( v.empty() ) // primes or 1 
 			v.pb( num );
 		return v;
 	}
@@ -1011,23 +1011,23 @@ struct Pollard_Rho
 		q = num;
 		factor( num );
 		sort( all(v) );
-		if( v.empty() ) // primos o 1 
+		if( v.empty() ) // primes or 1 
 			v.pb( num );
 		return v;
 	}
 };
-################ Teorema chino del resto ###########################################
+################ Chinese remainder theorem ###########################################
 
 ###########################################################
-Teorema chino del resto
+Chinese remainder theorem
 -----------------------
 
-Dados k enteros positivos {ni}, tales que ni y nj son coprimos (i!=j).
-Para cualquier {ai}, existe x tal que:
+Given k positive integers {ni}, such that ni and nj are coprime (i!=j).
+For any {ai}, there is x such that:
 
 x % ni = ai
 
-Todas las soluciones son congruentes modulo N = n1*n2*...*nk
+All solutions are congruent modulo N = n1*n2*...*nk
 
 r*ni + s*N/ni = 1 -> ei = s*N/ni   -> ei % nj = 0
                      r*ni + ei = 1 -> ei % ni = 1
@@ -1054,7 +1054,7 @@ EuclidReturn Extended_Euclid(int a, int b){
 int solveMod(int a,int b,int n){
     EuclidReturn aux = Extended_Euclid(a,n);
     if(b%aux.d==0) return ((aux.u * (b/aux.d))%n+n)%n;
-    return -1;// no hay solucuion
+    return -1;// no solution
 }
 
 // ax = 1(mod n)
@@ -1062,7 +1062,7 @@ int modular_inverse(int a, int n){
     EuclidReturn aux = Extended_Euclid(a,n);
     return ((aux.u/aux.d)%n+n)%n;
 }
-// rem y mod tienen el mismo numero de elementos
+// rem and mod have the same number of elements
 long long chinese_remainder(vector<int> rem, vector<int> mod){
     long long ans = rem[0],m = mod[0];
     int n = rem.size();
@@ -1202,7 +1202,7 @@ int main(){
 #-----------------------------------------------------------------#
 ################## Karatsuba O( n ^ 1.585 ) #########################################
 // Karatsuba 
-// multiplicar polinomios
+// multiply polynomials
 #define sc( x ) scanf( "%d" , &x )
 #define REP( i , n ) for( int i = 0 ; i < n ; ++i )
 
@@ -1251,7 +1251,7 @@ void karatsuba( ll *aa, int len1, ll *bb, int len2, ll c[]) {
 
 ########################## N - Tiling #################################
 //http://www.artofproblemsolving.com/Forum/viewtopic.php?f=151&t=395148
-// Para n = 4:
+// For n = 4:
 // TJU 3011.   Tiling a Grid With Dominoes
 F(n) = F(n-1) + 5*F(n-2) + F(n-3) - F(n-4)
 f(n)=0 n<0
@@ -1260,10 +1260,10 @@ f(1)=1
 f(2)=6
 f(3)=12
 
-//  Para n = 3:
+//  For n = 3:
 // TJU 1779.   Tri Tiling
 F(n)=4*F(n-2)-F(n-4)
-// Para n = 2
+// For n = 2
 //UVA 900 - Brick Wall Patterns
 Fibonacci
 
@@ -1317,7 +1317,7 @@ dp( pos )
 	if( pos == 0 ) return A[ 0 ];
 	dev = max( dp( pos - 1 ) + A[ pos ] , A[ pos ] );
 ////
-////////////////////// falta extender a mas dimensiones :D , abajo esta el hint :D
+////////////////////// TODO: extend to more dimensions :D , the hint is below :D
 int n;int a[MAXN];int dp[MAXN];int M[MAXN][MAXN];
 int solve()
 {
@@ -1359,7 +1359,7 @@ int solve()
 // subcube 1 - based
 int sum = T[ xhi ][ yhi ][ zhi ] - T[ xlo - 1 ][ yhi ][ zhi ] - T[ xhi ][ ylo - 1 ][ zhi ] - T[ xhi ][ yhi ][ zlo - 1 ]
 			+ T[ xlo - 1 ][ ylo - 1 ][ zhi ] + T[ xlo - 1 ][ yhi ][ zlo - 1 ] + T[ xhi ][ ylo - 1 ][ zlo - 1 ] - T[ xlo - 1 ][ ylo - 1 ][ zlo - 1 ];
-// falta generalizado para n dimensiones :D			
+// TODO: generalize to n dimensions :D			
 #-----------------------------------------------------------------#
 
 
@@ -1372,7 +1372,7 @@ int sum = T[ xhi ][ yhi ][ zhi ] - T[ xlo - 1 ][ yhi ][ zhi ] - T[ xhi ][ ylo - 
 int n;
 int V[ N ];
 /*int memo[ N*MAXVAL+ 1 ][ N ];
-int dp( int value , int pos )// quiero saber si value se puede formar usando algun subconjunto de vpos ..... vn-1
+int dp( int value , int pos )// can value be formed using some subset of vpos ..... vn-1?
 {
 	if( value == 0 ) return 1;
 	if( pos == n ) return 0;
@@ -1418,13 +1418,13 @@ for( int pos = n - 1 ; pos >= 0 ; pos-- )
 		DP[ value + V[ pos ] ] |= DP[ value ];
 ----------------------------------------------------------#
 ########################## DP over digits( dp peligro o bool peligro ) #################################
-//LUCKY2 CDCHEF		DP PELIGRO
-//2054 COJ		DP PELIGRO
-//9C CDF DIV2		DP PELIGRO
-//150B_CDF_DIV2		DP PELIGRO
-//1953 PKU		DP PELIGRO
-//5295 SPOJ		DP PELIGRO
-//http://projecteuler.net/problem=172		DP peligro
+//LUCKY2 CDCHEF		DP TRICKY
+//2054 COJ		DP TRICKY
+//9C CDF DIV2		DP TRICKY
+//150B_CDF_DIV2		DP TRICKY
+//1953 PKU		DP TRICKY
+//5295 SPOJ		DP TRICKY
+//http://projecteuler.net/problem=172		DP TRICKY
 // UVA 11361 - Investigating Div-Sum Property
 //COJ 2054
 string target;
@@ -1536,13 +1536,13 @@ ll dp( vi &v ){
     char pos = v[ 0 ] ;
     bool menor = v[ 1 ] , taked = v[ 2 ];
     if( pos == n ){
-        //cout << "concha" << endl;
+        //cout << "here" << endl;
         return taked;
     }
     ll HASH = hash( v );
     //if( memo[ hash( v ) ] == -1 ) return memo[ HASH ];
     /*cout << "pos : " << v[ 0 ] << endl;
-    cout << "menor : " << v[ 1 ] << endl;
+    cout << "smaller : " << v[ 1 ] << endl;
     cout << "taked : " << v[ 2 ] << endl;*/
     ll &dev = memo[ HASH ];
     char i;
@@ -1660,7 +1660,7 @@ int main()
 ################### Longest increasing subsequence ( LIS ) ############################################
 // + Reconstruction
 //http://en.wikipedia.org/wiki/Longest_increasing_subsequence
-// entender :'(
+// understand :'(
 //111_UVA
 // O( n^2 ) time , memory
 int n;
@@ -1756,7 +1756,7 @@ vi lis( vi &v ){
         from = sig[ from ];
     }while( from != -1 );
     vi vec;
-    REP( i , SZ( mini ) ) vec.pb( v[ r[ i ] ] );//creo que r[ i ] es el indice de v
+    REP( i , SZ( mini ) ) vec.pb( v[ r[ i ] ] );//I think r[ i ] is the index in v
     return vec;
 }
 ///LIS2D if we need x1 < x2 && y1 < y2 sort as pairs with( x , -y )
@@ -1947,7 +1947,7 @@ int main(){
 }
 
 
-/// SOPORTA aristas repetidas porque en este caso ordena pesos y se queda con la optima
+/// SUPPORTS repeated edges because here it sorts weights and keeps the optimal one
 #-----------------------------------------------------------------#
 ########################## DJKSTRA #################################
 // ( Optimized )
@@ -2385,7 +2385,7 @@ void topsort( int u ){
 #-----------------------------------------------------------------#
 ########################## SCC #################################
 //SCC of tarjan
-// Aplicacion 2SAT 4185_ACM , 3683_PKU , 1794_TJU , 27D_CDF_DIV2
+// Application 2SAT 4185_ACM , 3683_PKU , 1794_TJU , 27D_CDF_DIV2
 #define N 100
 #define M 100000
 
@@ -2495,12 +2495,12 @@ void solve(){
 	REP( i , m ) ans[ i ] = ( decision[ comp[ 2*i ] ] ? 'i' : 'o' );
 	cout << ans << '\n';
 }
-// si quiero fijar p = true tengo que verificar que no hay un camino de p hasta !p
+// to fix p = true I must check there is no path from p to !p
 int main() // solving 2 SAT
 {
 	n *= 2;
-	// i or j significa que el evento i y el evento j se pueden ejecutar al mismo tiempo
-	if( !(i or j) ){ // equivale a   j == > !i y tambien a    i == > !j
+	// i or j means event i and event j can happen at the same time
+	if( !(i or j) ){ // equivalent to   j == > !i and also to    i == > !j
 		E[i].pb (j^1);
 		E[j].pb (i^1);
 	}
@@ -2512,7 +2512,7 @@ int main() // solving 2 SAT
 }
 ########################## BCC #################################
 //2-vertex-connected
-// Puentes
+// Bridges
 //5796_ACM 
 
 #define VIZ(e,x) (orig[e] == x? dest[e] : orig[e])
@@ -2933,7 +2933,7 @@ bool check( ld target ){
 	REP( i , m ) if( relax( i ) ) return 1;
 	return 0;
 }
-// 16 , 26 pasa
+// 16 , 26 passes
 ld search(){
 	ld lo = 0.0 , hi = maxi;
 	if( !check( lo ) ) return -1;
@@ -2982,7 +2982,7 @@ int main(){
 }
 
 ############################################## min_cost_arborescence ##################################################
-//// O( n * m )  aparentemente :P 
+//// O( n * m )  apparently :P 
 #include<bits/stdc++.h>
 using namespace std;
 
@@ -3254,7 +3254,7 @@ int n , m , ini , fin ;
 bool connected(){
 	queue< int >Q; 
 	int cnt = 0;
-	Q.push( 0 );///cuidado se esta asumiendo que la componente de aristas empieza en el nodo 0 puede suceder que existan nodos aislados
+	Q.push( 0 );///careful: assumes the edge component starts at node 0; there may be isolated nodes
 	clr( vis , 0 );
 	vis[ 0 ] = 1;
 	list< int > :: iterator it;
@@ -3310,7 +3310,7 @@ void solve( int start ){
  
 void printCiclo(){
 	list<int> :: iterator it1 , it2;
-	vi v1( 1 , fin ) , v2;//v1 nodos , v2 aristas
+	vi v1( 1 , fin ) , v2;//v1 nodes , v2 edges
 	for( it1 = L.begin() ; it1 !=L.end() ; ++it1 )
 		v1.pb( *it1 );
 	for( it2 = LE.begin() ; it2 != LE.end() ; ++it2 )
@@ -4380,7 +4380,7 @@ pair< Flow, Cost > flow( Graph &G , int s , int t ) {
 }
 ########################## HUNGARIAN ALGORITHM n^3 #################################
 https://www.topcoder.com/community/data-science/data-science-tutorials/assignment-problem-and-hungarian-algorithm/
-//works also for maximum-weighted and minimum-weighted  change cost(x,y) por -cost(x,y)
+//works also for maximum-weighted and minimum-weighted  change cost(x,y) to -cost(x,y)
 #define MAX_V 500
 
 int V,cost[MAX_V][MAX_V];
@@ -4686,10 +4686,10 @@ int dp( int pos , int nodo ){
 		dev = 1 + dp( pos + 1 , nodo );
 		int sig = next[ nodo ][ s[ pos ] ];
 		if( sig ){
-			dev = min( dev , dp( pos + 1 , sig ) );//si existe siguiente en el trie escojo tomarlo
-			if( term[ sig ] )//y si es termina puedo escoger desde el inicio de alguna palabra
+			dev = min( dev , dp( pos + 1 , sig ) );//if next exists in the trie, take it
+			if( term[ sig ] )//and if it is terminal I can restart from the beginning of some word
 				dev = min( dev , dp( pos + 1 , 0 ) );
-		}// no hay else para no dirigirse a estados no validos
+		}// no else, to avoid going to invalid states
 	}
 	return dev;
 }
@@ -4934,7 +4934,7 @@ void get( int i , int j , ll &h , ll &hr ){
 	}
 /////////////////////
 
-// hashing con overflow , usar ll o ull y dejar de usar modulos
+// hashing with overflow, use ll or ull and stop using modulus
 
 ######################## MANACHER ALGORITHM ###################################
 http://e-maxx.ru/algo/palindromes_count
@@ -5014,7 +5014,7 @@ int cnt_unique_palin( string &s )
 
 ######################## SUFFIX ARRAY ###################################
 //LCP ( i , i + 1 )
-// Cuidaddo con el lcp[ N - 1 ] , puede ser cualquier cosa
+// Careful with lcp[ N - 1 ], it can be anything
 O( n logn^2 )
 //http://www.spoj.pl/problems/SARRAY/
 #define REP( i , n ) for( int i = 0 ; i < n ; ++i )
@@ -5323,10 +5323,10 @@ int main(){
 //
 ##########################  Suffix array #################################
 #define MAXN 1000005
-int n,t;  //n es el tama\F1o de la cadena
+int n,t;  //n is the length of the string
 int p[MAXN],r[MAXN],h[MAXN];
-//p es el inverso del suffix array, no usa indices del suffix array ordenado
-//h el el tama\F1o del lcp entre el i-esimo y el i+1-esimo elemento de suffix array ordenado
+//p is the inverse of the suffix array, it does not use indices of the sorted suffix array
+//h is the lcp length between the i-th and (i+1)-th elements of the sorted suffix array
 string s;
 void fix_index(int *b, int *e) {
    int pkm1, pk, np, i, d, m;
@@ -5347,8 +5347,8 @@ bool comp(int i, int j) {
 void suff_arr() {
    int i, j, bc[256];
    t = 1;
-   for(i = 0; i < 256; i++) bc[i] = 0;  //alfabeto
-   for(i = 0; i < n; i++) ++bc[int(s[i])]; //counting sort inicial del alfabeto
+   for(i = 0; i < 256; i++) bc[i] = 0;  //alphabet
+   for(i = 0; i < n; i++) ++bc[int(s[i])]; //initial counting sort of the alphabet
    for(i = 1; i < 256; i++) bc[i] += bc[i - 1];
    for(i = 0; i < n; i++) r[--bc[int(s[i])]] = i;
    for(i = n - 1; i >= 0; i--) p[i] = bc[int(s[i])];
@@ -5607,7 +5607,7 @@ int main()
 //Given a string S of length n, the Z Algorithm produces an array Z where Z[i] is the length 
 //of the longest substring starting from S[i] which is also a prefix of S
 // EMAXX
-// Por defecto z[ 0 ] = 0;
+// By default z[ 0 ] = 0;
 vector<int> z_function (string s) {
 	int n = (int) s.length();
 	vector<int> z (n);
@@ -5749,7 +5749,7 @@ To explain how Gaussian elimination allows to compute the determinant of a squar
  - Adding to one row a scalar multiple of another does not change the determinant.
 */
 // UVA 684 - Integral Determinant
-// Aplication Polynomial_interpolation( vandermonde matrix )
+// Application Polynomial_interpolation( vandermonde matrix )
 // http://en.wikipedia.org/wiki/Polynomial_interpolation#Uniqueness_of_the_interpolating_polynomial
 #define N 35
 #define EPS (1e-8)
@@ -5794,7 +5794,7 @@ struct Matrix{
     Matrix(){}
 };
 
-//cuidado con overflow
+//careful with overflow
 int exp(int a, int n){
     if(n==0) return 1;
     if(n==1) return a;
@@ -5872,8 +5872,8 @@ int Rank(vector<vector<int> > A){
 
 ######################### SEGMENT TREE #################################
 //ACM 2191 - Potentiometers
-// Sumas
-// Soporta querys de intervalos y update de un solo elemento 
+// Sums
+// Supports range queries and single-element updates 
 #define N 200005
 #define NEUTRAL 0
 #define v1 ( ( node << 1 ) + 1 )
@@ -5908,7 +5908,7 @@ int query( int node , int a ,  int b , int lo , int hi ){
 	return query( LEFT , lo , hi ) + query( RIGHT , lo , hi );	
 }
 
-// Version que soporta operaciones max , best_subarray_sum ( build_tree y query )
+// Version that supports max, best_subarray_sum ( build_tree and query )
 //( SPOJ "GSS1" 1043. Can you answer these queries I )
 // ( SPOJ "GSS3" 1716. Can you answer these queries III )
 #define N 50005 
@@ -5962,7 +5962,7 @@ Node query( int node , int a , int b , int lo , int hi ){
 
 // LAZY PROPAGATION
 // SPOJ 8002. Horrible Queries
-// Ojo sol usa operaciones de SUMA 
+// Note: sol uses SUM operations 
 #include<bits/stdc++.h>
 using namespace std;
 
@@ -6040,7 +6040,7 @@ int main(){
 //Aplication
 //CODEFORCES Croc Champ 2013 - Round 1  E. Copying Data	
 
-// SEGMENT TREE 2D max y min
+// SEGMENT TREE 2D max and min
 //http://e-maxx.ru/algo/segment_tree
 pii T[ 4*N ][ 4*N ];
 int n , m ;
@@ -6401,8 +6401,8 @@ void merge_sort( int x , int y ){
 }
 ########################## CountInversions ##################################
 // Formally speaking, two elements a[i] and a[j] form an inversion if a[i] > a[j] and i < j
-// CountInversions = minimo numero de swaps(solo intercambiado dos elementos vecinos) que se necesita para volver un arreglo ordenado.
-// Version con Busqueda binaria nlog(n)^2
+// CountInversions = minimum number of swaps (only swapping two adjacent elements) needed to sort an array.
+// Version with binary search nlog(n)^2
 #define N 200005
 int n ;
 int A[ N ] , aux[ N ];
@@ -6440,7 +6440,7 @@ ll InvCount( int x , int y ){
 		A[ k ] = aux[ k ];
 	return ans;
 }
-//checar el histograma ( idea sonnycson )
+//check the histogram ( idea sonnycson )
 #-----------------------------------------------------------------#
 ############################# Treap( Roy - Emaxx ) ###############################################
 // Treap(Treap) ( Set Map ) not implicit
@@ -6567,7 +6567,7 @@ int FindKth( pNode &t , int k ){
 	if( L >= k ) return FindKth( t -> L , k );
 	return FindKth( t -> R , k - (1 + L) );
 }
-//cuando se crea de esta manera T esta en null :)
+//when created this way T is null :)
 pNode T;
 int main(){	
 	int Q;
@@ -7102,13 +7102,13 @@ int main(){
 	}
 }
 
-// se debe indexar desde 1 .... query( x + 1 ) , update( x + 1 , val )
-// query returna el acumulado hasta pos
-// update suma val en el elemento A[ pos ]
+// must be 1-indexed .... query( x + 1 ) , update( x + 1 , val )
+// query returns the prefix sum up to pos
+// update adds val to element A[ pos ]
 // updating ranges
-// A ahora guarda diferencias consecutivas es decir A[ i ] = a[ i + 1 ] - a[ i ]
-// query retorna el elemento a[ pos ]
-// para update un rango a , b , val - 1 based 
+// A now stores consecutive differences, i.e. A[ i ] = a[ i + 1 ] - a[ i ]
+// query returns element a[ pos ]
+// to update a range a , b , val - 1 based 
 // update( a , val )
 // update( b + 1 , -val )
 
@@ -7158,7 +7158,7 @@ vi solve( vi &A , vector< query > &V ){
     int end = 0;
     for( auto q : V ){
     	int lo = q.lo , hi = q.hi , id = q.id;
-    	if( lo == -1 ){//query calculada previamente
+    	if( lo == -1 ){//query already computed
     		ans[ id ] = q.ans;
     		continue;
     	}
@@ -7251,7 +7251,7 @@ void update( int x , int y , int val )
 ######################################################################################
 ############################# GEOMETRIA COMPUTACIONAL ################################
 ######################################################################################
-// Version Resumida
+// Short version
 
 #define REP( i , n ) for( int i = 0 ; i < n ; ++i )
 #define all( v ) v.begin() , v.end()
@@ -7282,7 +7282,7 @@ struct Point
 	ld dist(){  return sqrt( dist2() ); }
 	Point unit(){ ld k  = dist() ; return abs( k ) < EPS ? Point():Point( x/k , y/k ); }
 	Point ort(){ return Point( -y , x ); }
-	void print(){ printf( "punto : %.4f %.4f\n" , double(x) , double(y) );}
+	void print(){ printf( "point : %.4f %.4f\n" , double(x) , double(y) );}
 };
 Point operator -( const Point &A , const Point &B ){ return Point( A.x - B.x , A.y - B.y ); }
 Point operator +( const Point &A , const Point &B ){ return Point( A.x + B.x , A.y + B.y ); }
@@ -7329,7 +7329,7 @@ bool pointInPoly( const Polygon &Poly , const Point &A ){
     }
     return cnt&1;
 }
-// revisar caso cuando la entrada es un punto o puntos colineales
+// check the case when the input is a single point or collinear points
 Polygon convexHull( Polygon P ){
 	sort( all( P ) );
 	int nP = P.size() , k = 0;
@@ -7350,14 +7350,14 @@ void AntipodalPairs( Polygon &P )
 {
 	int nP = P.size();
 	for( int i = 0 , j = 2 ; i < nP ; ++i ){
-		// P[j] debe ser el punto mas lejano a la linea P[i], P[(i+1)%n]:		
+		// P[j] must be the farthest point from line P[i], P[(i+1)%n]:		
 		while( 	area( P[ i ] , P[ ( i + 1 )%nP ] , P[ ( j + 1 )%nP ] ) - EPS > 
 		     	area( P[ i ] , P[ ( i + 1 )%nP ] , P[ j ] ) ) j = ( j + 1 )%nP;
 
 	}       
 }
 
-//// Version con long double
+//// Version with long double
 /////// 12304_UVA - 2D Geometry 110 in 1!
 typedef long double ld;
 
@@ -7545,7 +7545,7 @@ bool pointInPoly( vector< Point >&Poly , Point P ){
 	}
 	return (cnt&1);
 }
-//////////////////// Representacion Implicita y Vectorial de Lineas ///////////////
+//////////////////// Implicit and vector representation of lines ///////////////
 
 struct Point
 {
@@ -7579,7 +7579,7 @@ Line transf( const Point &P , const Point &Q )
 {
 	return Line( Q.y - P.y , P.x - Q.x , cross( P , Q ) );
 }
-//// Punto de paso y vector direccion
+//// Point on line and direction vector
 
 pair< Point , Point > transf( const Line &L )
 {
@@ -7589,7 +7589,7 @@ pair< Point , Point > transf( const Line &L )
 	return mp( PO*cte , PO.ort()*cte ) ;
 }
 ///////////////////////////////////////////////////////////////////////////////////////////
-/////// Version de Roy
+/////// Roy's version
 #define EPS 1e-8
 #define PI acos(-1)
 #define Vector Point
@@ -7626,24 +7626,24 @@ double get_angle( Point A , Point P , Point B )
 }
 bool isInt(double k){	return abs(k - int(k + 0.5)) < 1e-5;}
 /////
-//responde si un punto esta en un poligono convexo incluyendo la frontera
+//tells whether a point is inside a convex polygon, boundary included
 bool isIn( Point O , Point A , Point B , Point X )
 {
 	return abs( abs( area(O,A,B)) -( abs(area(O,A,X)) + abs(area(A,B,X)) + abs(area(O,B,X)) ) ) < EPS ;
 }
-// transforma el angulo de atan2 al rango 0 - 2PI
+// maps the atan2 angle to the range 0 - 2PI
 double f( double a )
 {
 	if( a < 0 )a += 2*PI;
 	return a;
 }
 ////////////////////////////////////////////////////////////////////////////////
-// Heron triangulo y cuadrilatero ciclico
+// Heron: triangle and cyclic quadrilateral
 //http://en.wikipedia.org/wiki/Brahmagupta's_formula ----- sqrt((p-a) * (p-b) * (p-c)*(p-d))
 // http://mathworld.wolfram.com/CyclicQuadrilateral.html
 // http://www.spoj.pl/problems/QUADAREA/
 
-//adicional existencia de trapezoide y altura
+//also: trapezoid existence and height
 //http://en.wikipedia.org/wiki/Trapezoid
 
 double areaHeron(double a, double b, double c)
@@ -7662,7 +7662,7 @@ double areaHeron(double a, double b, double c, double d)
 
 double circumradius(double a, double b, double c, double d) { return sqrt((a*b + c*d) * (a*c + b*d) * (a*d + b*c))  / (4 * areaHeron(a, b, c, d)); }
 
-//### DETERMINA SI P PERTENECE AL SEGMENTO AB ###########################################
+//### CHECKS WHETHER P LIES ON SEGMENT AB ###########################################
 bool between(const Point &A, const Point &B, const Point &P)
 {
     return  P.x + EPS >= min(A.x, B.x) && P.x <= max(A.x, B.x) + EPS &&
@@ -7674,7 +7674,7 @@ bool onSegment(const Point &A, const Point &B, const Point &P)
     return abs(area(A, B, P)) < EPS && between(A, B, P);
 }
 
-//### DETERMINA SI EL SEGMENTO P1Q1 SE INTERSECTA CON EL SEGMENTO P2Q2 #####################
+//### CHECKS WHETHER SEGMENT P1Q1 INTERSECTS SEGMENT P2Q2 #####################
 //11343_UVA
 bool intersects(const Point &P1, const Point &P2, const Point &P3, const Point &P4)
 {
@@ -7694,18 +7694,18 @@ bool intersects(const Point &P1, const Point &P2, const Point &P3, const Point &
     else return false;
 }
 
-//### DETERMINA SI A, B, M, N PERTENECEN A LA MISMA RECTA ##############################
+//### CHECKS WHETHER A, B, M, N ARE ON THE SAME LINE ##############################
 bool sameLine(Point P1, Point P2, Point P3, Point P4)
 {
 	return area(P1, P2, P3) == 0 && area(P1, P2, P4) == 0;
 }
-//### SI DOS SEGMENTOS O RECTAS SON PARALELOS ###################################################
+//### WHETHER TWO SEGMENTS OR LINES ARE PARALLEL ###################################################
 bool isParallel(const Point &P1, const Point &P2, const Point &P3, const Point &P4)
 {
 	return abs( cross(P2 - P1, P4 - P3) ) <= EPS;
 }
 
-//### PUNTO DE INTERSECCION DE DOS RECTAS NO PARALELAS #################################
+//### INTERSECTION POINT OF TWO NON-PARALLEL LINES #################################
 Point lineIntersection(const Point &A, const Point &B, const Point &C, const Point &D)
 {
     return A + (B - A) * (cross(C - A, D - C) / cross(B - A, D - C));
@@ -7716,7 +7716,7 @@ Point circumcenter(const Point &A, const Point &B, const Point &C)
 	return (A + B + (A - B).ort() * dot(C - B, A - C) / cross(A - B, A - C)) / 2;
 }
 
-//### FUNCIONES BASICAS DE POLIGONOS ################################################
+//### BASIC POLYGON FUNCTIONS ################################################
 bool isConvex(const vector <Point> &P)
 {
     int nP = P.size(), pos = 0, neg = 0;
@@ -7739,7 +7739,7 @@ double area(const vector <Point> &P)
 }
 
 
-//### DETERMINA SI A ESTA EN EL INTERIOR DEL POLIGONO( sin boundary ) ########################
+//### CHECKS WHETHER A IS INSIDE THE POLYGON ( no boundary ) ########################
 // works in simple poly
 bool pointInPoly(const vector <Point> &P, const Point &A)
 {
@@ -7755,17 +7755,17 @@ bool pointInPoly(const vector <Point> &P, const Point &A)
     return (cnt % 2) == 1;
 }
 
-/* TEOREMA DE PICK 
-A = I + B/2 - 1, donde:
+/* PICK'S THEOREM 
+A = I + B/2 - 1, where:
 
 
-A = Area de un poligono de coordenadas enteras
-I = Numero de puntos enteros en su interior
-B = Numero de puntos enteros sobre sus bordes
+A = Area of a polygon with integer coordinates
+I = Number of integer points in its interior
+B = Number of integer points on its boundary
 
 
-Haciendo un cambio en la formula : I=(2A-B+2)/2, tenemos una forma de calcular
-el numero de puntos enteros en el interior del poligono
+Rearranging the formula: I=(2A-B+2)/2 gives a way to compute
+the number of integer points inside the polygon
 
 int IntegerPointsOnSegment(const point &P1, const point &P2){
 
@@ -7781,15 +7781,15 @@ int IntegerPointsOnSegment(const point &P1, const point &P2){
 
 
 
-Se asume que los vertices tienen coordenadas enteras. Sumar el valor de esta
-funcion para todas las aristas para obtener el numero total de punto en el borde
+Assumes the vertices have integer coordinates. Add up this
+function's value over all edges to get the total number of points on the boundary
 
-del poligono.
+of the polygon.
 
 */
 
 // O(n log n)
-// Entender que el convexhull te elimina los puntos repetidos :)
+// Note that convexhull removes repeated points :)
 
 vector <Point> ConvexHull(vector <Point> Poly)
 {
@@ -7808,7 +7808,7 @@ vector <Point> ConvexHull(vector <Point> Poly)
     if( k == 0 )return vector <Point>();
     return vector <Point> ( H , H + k - 1 );
 }
-//### DETERMINA SI P ESTA EN EL INTERIOR DEL POLIGONO CONVEXO A ########################
+//### CHECKS WHETHER P IS INSIDE CONVEX POLYGON A ########################
 
 // O (log n)
 bool isInConvex(vector <Point> &A, const Point &P)
@@ -8079,7 +8079,7 @@ int main()
 	}
 }
 
-// INTERSECCION DE CIRCULOS
+// CIRCLE INTERSECTION
 vector <Point> circleCircleIntersection(Point O1, double r1, Point O2, double r2)
 {
 	vector <Point> X;
@@ -8098,9 +8098,9 @@ vector <Point> circleCircleIntersection(Point O1, double r1, Point O2, double r2
 	return X;
 }
 
-// LINEA AB vs CIRCULO (O, r)
-// 1. Mucha perdida de precision, reemplazar por resultados de formula.
-// 2. Considerar line o segment
+// LINE AB vs CIRCLE (O, r)
+// 1. Lots of precision loss, replace with closed-form results.
+// 2. Consider line or segment
 
 vector <Point> lineCircleIntersection(Point A, Point B, Point O, long double r)
 {
@@ -8133,7 +8133,7 @@ vector< Point > lineCircleIntersection( Point A , Point B , Point O , ld R ){
 	return ans;
 }
 */
-//### PROBLEMAS BASICOS ###############################################################
+//### BASIC PROBLEMS ###############################################################
 void CircumscribedCircle()
 {
 	int x1, y1, x2, y2, x3, y3;
@@ -8272,10 +8272,10 @@ vector< pair< pair< Point , Point > , Vector > > AntipodalPairs( vector< Point >
 	int nP = P.size();
 	vector< pair< pair< Point , Point > , Vector > > V;
 	for( int i = 0 , j = 2 ; i < nP ; ++i ){
-		// P[j] debe ser el punto mas lejano a la linea P[i], P[(i+1)%n]:		
+		// P[j] must be the farthest point from line P[i], P[(i+1)%n]:		
 		while(area(P[i], P[(i+1)%nP], P[(j+1)%nP]) > area(P[i], P[(i+1)%nP], P[j])) j = (j+1)%nP;
-		// Par antipodal: i, j
-		// Par antipodal: (i+1)%n, j		
+		// Antipodal pair: i, j
+		// Antipodal pair: (i+1)%n, j		
 		V.push_back( make_pair( make_pair( P[i] , P[j] ) , P[(i+1)%nP] - P[i] ) );
 	}       
 	return V;
@@ -8526,8 +8526,8 @@ Vector rot( Vector V , ld senA , ld cosA )
 http://en.wikipedia.org/wiki/Rotation_matrix
 
 #----------------------------- SWEEP LINE ------------------------------------#
-#------------------------------UNION DE INTERVALOS-----------------------------------#
-//Union de intervalos (cuadriculas) (nlogn)
+#------------------------------UNION OF INTERVALS-----------------------------------#
+//Union of intervals (grids) (nlogn)
 #include<bits/stdc++.h>
 using namespace std;
 
@@ -8727,7 +8727,7 @@ ll get( int timer  , ll t , ll R , ll C ){
 	}
 	return unionRect( rectangles );
 }
-//Union de intervalos (cuadriculas) (n^2)
+//Union of intervals (grids) (n^2)
 #include<bits/stdc++.h>
 using namespace std;
 
@@ -8901,22 +8901,22 @@ int main() {
 } 
 
 ##########################  JAVA - BIGINTEGER #################################
-////En implementacion
-Variables globales en java
+////Work in progress
+Global variables in java
 {
 	Examples:
 	static int phi[] = new int [MAXN + 1];
     static BigInteger K[] = new BigInteger[ 605 ];
-    Obs 
-    - no olvidar el static ya que esta sentencia permite el poder usar la variable desde otro lado del code
-	-para el primero como int es un dato primitivo no es necesario crear referencias por cada un de los int creados 
-    pero para el segundo si es necesario para evitar excepciones
+    Note 
+    - don't forget static, it lets you use the variable from elsewhere in the code
+	-for the first one, int is a primitive type so there is no need to create references for each int 
+    but for the second one it is needed to avoid exceptions
     for( int i = 1 ; i < 604 ; ++i ){
             K[ i ] = BigInteger.ONE;
             K[ i ] = K[ i - 1 ].multiply( kk );
     }
 }
-Constructores
+Constructors
 {
 	String s;
 	BigInteger num = BigInteger(s);
@@ -8924,7 +8924,7 @@ Constructores
 	BigInteger num = BigInteger.valeOf(k);
 }
 
-Operaciones aritmeticas
+Arithmetic operations
 {
 	BigInteger ans = BigInteger;
 	ans = num.subtract(den);
@@ -8933,26 +8933,26 @@ Operaciones aritmeticas
 	ans = num.divide(den);	
 	REVERSE_MULTIPLIER = BigInteger.valueOf(MULTIPLIER).modInverse(BigInteger.valueOf( mod )).longValue();// modInverse , longValue()
 }
-Operaciones con Bigdecimal
+Operations with Bigdecimal
 {
-	System.out.printf(Locale.US,"%.10f\n", s);//Para que no se contraiga con la notacion cientifica ejm : 1.8E-10
+	System.out.printf(Locale.US,"%.10f\n", s);//So it is not printed in scientific notation, e.g. : 1.8E-10
 	.toPlainString();	//Returns a string representation of this BigDecimal without an exponent field.
-	stripTrailingZeros()	// Returns a BigDecimal which is numerically equal to this one but with any trailing zeros removed from the representation. ejm 5^2 == 25.00 > 25
+	stripTrailingZeros()	// Returns a BigDecimal which is numerically equal to this one but with any trailing zeros removed from the representation. e.g. 5^2 == 25.00 > 25
 }
-String en Java
-	Acceso a elementos s.charAt(i);
-	Tama\F1o s.length();
-	Substring en el intervalo [a-b> : s.substring(a, b);
-	Substring en el intervalo [a-oo> : s.substring(a);
-	//INVESTIGAR s.endsWith("ize") s.startsWith("post")
-	///OJO INVESTIGAR (PARECE s.find )cad.indexOf('+')) != -1
-Scanner I/O en JAVA
-	Declaracion 	Scanner cin = new Scanner(System.in);
+String in Java
+	Element access s.charAt(i);
+	Length s.length();
+	Substring in the interval [a-b> : s.substring(a, b);
+	Substring in the interval [a-oo> : s.substring(a);
+	//LOOK INTO s.endsWith("ize") s.startsWith("post")
+	///NOTE LOOK INTO (SEEMS LIKE s.find )cad.indexOf('+')) != -1
+Scanner I/O in JAVA
+	Declaration 	Scanner cin = new Scanner(System.in);
 	String s = cin.nextLine();// next();
 Parsing
 	String s;
 	int t = Integer.parseInt( s );	
-Map en JAVA
+Map in JAVA
 	Map< String , Integer >M = new HashMap<String, Integer>();
       
 	if( !M.containsKey(temp) )
@@ -8963,13 +8963,13 @@ Map en JAVA
         max = entry.getValue();
         ans = entry.getKey();
     }
-Set en java // Array de Set
+Set in java // Array of Set
 	TreeSet< obj >[] set = new TreeSet [ ns + 1 ];
     for( int i = 0 ; i <= ns ; ++i ) set[ i ] = new TreeSet< obj >();
-Objects en java
-	new // siempre usarlo al crear un nuevo objeto ya que a modo practico esta sentencia como que creara espacio fisico en la variable
+Objects in java
+	new // always use it when creating a new object; in practice this statement allocates the memory for the variable
 	Example : set[ 2*k ].add( new obj( H1.hash( i , i + k + 1 ) , i ) );
-	Objeto comparador 
+	Comparator object 
 	public static class obj implements Comparable< obj > {
         long a ;
         int b;
@@ -8984,7 +8984,7 @@ Objects en java
             return (int)( cc.charAt( b ) - cc.charAt( o.b ) );
         }
     }
-	Tambien se puede hacer este truco //http://codeforces.com/contest/19/submission/86646
+	This trick also works //http://codeforces.com/contest/19/submission/86646
 	Integer o[] = new Integer[ sz ];
     for( int i = 0 ; i < sz ; ++i ) o[ i ] = i;
     Arrays.sort( o , new Comparator< Integer >() {
@@ -9006,8 +9006,8 @@ Arrays.sort( o , new Comparator< Integer >() {
 });
 */
 // StringHash taked of EgorK , http://codeforces.com/contest/113/submission/676303
-// Pendiente arraylist y otros coleccions
-// Sorting array  Arrays.sort( A , 0 , n - 1 ); creo xd
+// TODO: arraylist and other collections
+// Sorting array  Arrays.sort( A , 0 , n - 1 ); I think xd
 // Freopen in java
 
 import java.io.File;
@@ -9097,8 +9097,8 @@ string f(string s,long long N)
 }
 #-----------------------------------------------------------------#
 ###################################### BIG NUMS ###################################### 
-/// ALERTA PROD puede ser cuadratico en la longitud
-### SUMA DE CADENAS ################################################################## 
+/// WARNING PROD can be quadratic in the length
+### STRING SUM ################################################################## 
 string suma(const string &a, const string &b)  
 {  
     int LA = a.size(), LB = b.size(), L = max(LA, LB), carry = 0; 
@@ -9114,7 +9114,7 @@ string suma(const string &a, const string &b)
     if(carry) x = '1' + x;  
     return x; 
 }
-//### PRODUCTO DE CADENAS ################################################################## 
+//### STRING PRODUCT ################################################################## 
 string prod(string a, string b) 
 { 
     if(a=="0" || b=="0") return "0"; 
@@ -9342,7 +9342,7 @@ int f( string s )
 			if( R[i][0] == s[0] && R[i][1] == s[1] ) return P[i] + f( s.substr( 2 ) );
 		}
 }
-//union de intervalos 
+//union of intervals 
 double f( vector< pair< double , double > > &A )
 {
 	int m = A.size();
@@ -9358,8 +9358,8 @@ double f( vector< pair< double , double > > &A )
 	return S/cte;
 }
 ############################# TERNARY SEARCH ################################
-// COMENTAR USO
-// Ternary de punto minimo 
+// DOCUMENT USAGE
+// Ternary search for the minimum point 
 		double lo = -INF , hi = INF;
 		int it = IT;
 		while( it-- )
@@ -9439,7 +9439,7 @@ int main(){
 }
 
 /////////
-// falta analizar lo del pos
+// still to analyze the pos part
 struct line{
     ll m , b ;
     line(){}
@@ -9657,7 +9657,7 @@ ld eval( poly &P , ld x )
 	return ans;
 }
 ##################################### BIG NUM ###########################################
-// Desventaja en la division el divisor debe ser un numero peque\F1o <= num
+// Drawback: in division the divisor must be a small number <= num
 // bignum
 //#231 (Div. 2) B. Very Beautiful Number
 #include<bits/stdc++.h>
@@ -9811,13 +9811,13 @@ int main(){
 	}
 ##################################### GRUNDY NUMBERS ###########################################
 int dp( , , , , , ){
-	if( ..... ) return ...; // CASOS BASES
+	if( ..... ) return ...; // BASE CASES
 	if( used[ ][ ] ... [ ][ ] ) return memo[ ini ][ fin ];
 	used[ ][ ] ... [ ][ ] = 1;
 	int &dev = memo[ ][ ] ... [ ][ ] = 0;
 	
 	
-	int sz = ........ + 1; /// TAMA\D1O DE LA CANTIDAD DE ESTADOS LLAMADOS
+	int sz = ........ + 1; /// SIZE OF THE NUMBER OF STATES VISITED
 	vector< bool > SET( sz + 1 );
 	for( .... ){
 		REP( ....... ){
@@ -9839,7 +9839,7 @@ int dp( , , , , , ){
 http://en.wikipedia.org/wiki/Newton_cotes_rules
 http://acm.tju.edu.cn/acm/showp3775.html
 
-int n = 500; // n tiene que ser par
+int n = 500; // n must be even
 ld f( ld x ){ return sqrt( 1 + 1.0/x ) / x; }
 int main(){
 	int a , b ;
@@ -9853,7 +9853,7 @@ int main(){
 }
 
 
-// Series conocidas 
+// Known sequences 
 // A000217 	 Triangular numbers: a(n) = C(n+1,2) = n(n+1)/2 = 0+1+2+...+n. 0, 1, 3, 6, 10, 15, 21, 28 ...( 0 , 0 + 1 , 0 + 1 + 2 ,...) 
 // f* = (-1+sqrt( 8*x + 1 ))/2
 // A000292 Tetrahedral (or triangular pyramidal) numbers: a(n) = C(n+2,3) = n*(n+1)*(n+2)/6. 0, 1, 4, 10, 20, 35, 56, 84, 120.... ( 0 , 0 + 1 , 0 + 1 + 3 , 0 + 1 + 3 + 6 , ..)
@@ -9863,8 +9863,8 @@ int main(){
 // A006717  Number of toroidal semi-queens on a (2n+1) X (2n+1) board.  1, 3, 15, 133, 2025, 37851, 1030367, 36362925, 1606008513, 87656896891, 5778121715415, 452794797220965, 41609568918940625
 //Burnside's lemma
 // http://en.wikipedia.org/wiki/Necklace_(combinatorics) /// DECORATE_CDC
-//Propiedades de la mediana , n particular, m is a sample median if and only if m minimizes the arithmetic mean of the absolute deviations. E( |X - c| )
-//Propiedades de la media , f it is required to use a single number as a "typical" value for a set of known numbers , then the arithmetic mean of the numbers does this best, in the sense of minimizing the sum of squared deviations from the typical value: the sum of  E( |X - c|^2 ) https://en.wikipedia.org/wiki/Arithmetic_mean
+//Properties of the median: in particular, m is a sample median if and only if m minimizes the arithmetic mean of the absolute deviations. E( |X - c| )
+//Properties of the mean: if it is required to use a single number as a "typical" value for a set of known numbers , then the arithmetic mean of the numbers does this best, in the sense of minimizing the sum of squared deviations from the typical value: the sum of  E( |X - c|^2 ) https://en.wikipedia.org/wiki/Arithmetic_mean
 // REVISAR !! A140358 http://codeforces.com/problemset/problem/11/B
 // http://en.wikipedia.org/wiki/Negative_bases 739_SPOJ
 	while( cin >> n )
@@ -9887,7 +9887,7 @@ http://en.wikipedia.org/wiki/Derangement
 // Phisic MRU x(t) = v*t + x0
 
 
-//// Teorema peruano del resto xD
+//// Peruvian remainder theorem xD
 // a^b%c = a^x%c
 // if( b >= phi( c ) ) x = b%phi( c ) + phi( c );
 //	else x = b
@@ -9967,15 +9967,15 @@ void doit(){
     sort( ind , ind + n , compara );
 }
 ///SOrt rev 
-**osea orden(int a, int b) te pregunta si a debe ir antes que b
-a iria antes que b siempre y cuando a > b **
+**i.e. orden(int a, int b) asks whether a must go before b
+a goes before b as long as a > b **
 bool orden(int a, int b) { return a > b; }
 sort(v, v + n, orden)
-// SORTING STRING "case insenstive" no hay diferencia entre mayusculas y minusculas (strcasecmp(a.team_name.c_str(),b.team_name.c_str) ) < 0
-// o  simplemente transformar a minusculas todos los caracteres y compararlos 
-// transform puede ayudar con ello rapidamente ( transform( all(t) , t.begin() , ::tolower ); )
+// SORTING STRING "case insenstive" no difference between uppercase and lowercase (strcasecmp(a.team_name.c_str(),b.team_name.c_str) ) < 0
+// or simply convert all characters to lowercase and compare them 
+// transform can do it quickly ( transform( all(t) , t.begin() , ::tolower ); )
 
-//comparar cadenas a lo mas de tama\F1o len
+//compare strings of length at most len
 	t <= s ---- t - s <= 0
 return strncmp( t , s , len ) <= 0;
 	t < s ----- t - s < 0'
@@ -9985,13 +9985,13 @@ return strncmp( t , s , len ) < 0;
 
 ######################## BITWISE###################################
 
-	Para recorrer todos los subconjuntos(no vacios) del conjunto s hacemos
+	To iterate over all (non-empty) subsets of set s
 	int s;
 	for( int mask = s ; mask != 0 ; mask = ( mask - 1 ) & s ){
 		/**/
 	}
-	Para recorrer todos los subconjuntos(no vacios) de fixed que no tienen
-	ningun elemento de pro se hace	
+	To iterate over all (non-empty) subsets of fixed that have
+	no element of pro	
 	int fixed = 15 , pro = 10;
 	int allBits = ( 1 << N ) - 1;
 	int s = ( fixed ^ pro ) & fixed;
@@ -10031,8 +10031,8 @@ double 			| 64 | 10**308 with precision 15
 long double 	| 80 | 10**19.728 with precision 18
 
 #-----------------------------------------------------------------#
-Tablas y cotas
-Primos
+Tables and bounds
+Primes
 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 101 103 107 109
 113 127 131 137 139 149 151 157 163 167 173 179 181 191 193 197 199 211 223 227 229
 233 239 241 251 257 263 269 271 277 281 283 293 307 311 313 317 331 337 347 349 353
@@ -10050,19 +10050,19 @@ Primos
 1741 1747 1753 1759 1777 1783 1787 1789 1801 1811 1823 1831 1847 1861 1867 1871
 1873 1877 1879 1889 1901 1907 1913 1931 1933 1949 1951 1973 1979 1987 1993 1997
 1999 2003 2011 2017 2027 2029 2039 2053 2063 2069 2081
-Primos cercanos a 10^n
+Primes close to 10^n
 9941 9949 9967 9973 10007 10009 10037 10039 10061 10067 10069 10079
 99961 99971 99989 99991 100003 100019 100043 100049 100057 100069
 999959 999961 999979 999983 1000003 1000033 1000037 1000039
 9999943 9999971 9999973 9999991 10000019 10000079 10000103 10000121
 99999941 99999959 99999971 99999989 100000007 100000037 100000039 100000049
 999999893 999999929 999999937 1000000007 1000000009 1000000021 1000000033
-Cantidad de primos menores que 10^n
+Number of primes less than 10^n
 (10^1) = 4 ; (10^2) = 25 ; (10^3) = 168 ; (10^4) = 1229 ; (10^5) = 9592
 (10^6) = 78.498 ; (10^7) = 664.579 ; (10^8) = 5.761.455 ; (10^9) = 50.847.534
 (10^10) = 455.052,511 ; (10^11) = 4.118.054.813 ; (10^12) = 37.607.912.018
-Divisores
-Cantidad de divisores (1) para algunos n
+Divisors
+Number of divisors (1) for some n
 0(60) = 12 ; 0(120) = 16 ; 0(180) = 18 ; 0(240) = 20 ; 0(360) = 24
 0(720) = 30 ; 0(840) = 32 ; 0(1260) = 36 ; 0(1680) = 40 ; 0(10080) = 72
 0(15120) = 80 ; 0(50400) = 108 ; 0(83160) = 128 ; 0(110880) = 144
@@ -10098,7 +10098,7 @@ Cantidad de divisores (1) para algunos n
     	14           840           32   3 1 1 1	
     	8            60           12   2 1 1			
     	3             6            4   1 1   
-Suma de divisores (1) para algunos n
+Sum of divisors (1) for some n
 1(96) = 252 ; 1(108) = 280 ; 1(120) = 360 ; 1(144) = 403 ; 1(168) = 480
 1(960) = 3048 ; 1(1008) = 3224 ; 1(1080) = 3600 ; 1(1200) = 3844
 1(4620) = 16128 ; 1(4680) = 16380 ; 1(5040) = 19344 ; 1(5760) = 19890
@@ -10130,7 +10130,7 @@ C(33, 16) = 1.166.803.110 [int limit]
 C(34, 17) = 2.333.606.220 [unsigned int limit]
 C(66, 33) = 7.219.428.434.016.265.740 [int64_t limit]
 C(67, 33) = 14.226.520.737.620.288.370 [uint64_t limit]
-//Fatorial
+//Factorial
 12! = 479.001.600 [(unsigned) int limit]
 20! = 2.432.902.008.176.640.000 [(unsigned) int64_t limit ]
 Some 'medium' primes:
@@ -10145,9 +10145,9 @@ Some not so small primes:
 #-----------------------------------------------------------------#
 
 ########################## ROYTRACKING #################################
-// EL FAMOSO ROYTRACKING
-// CODE DEL  ACM_4887
-// FALTA ENTENDERLO Y SABER USAR Y APLICAR
+// THE FAMOUS ROYTRACKING
+// CODE FOR ACM_4887
+// TODO: UNDERSTAND IT AND LEARN HOW TO USE AND APPLY IT
 #include <iostream>
 #include <sstream>
 #include <map>
@@ -10283,7 +10283,7 @@ int main()
 }
 #-----------------------------------------------------------------#
 ########################## Polinomial #################################
-// Parametrizar y comparar con la polinomial de MarioYC
+// Parameterize and compare with MarioYC's polynomial version
 #define MAXN 12
 double P[MAXN];
 double nP[2*MAXN];
@@ -10320,12 +10320,12 @@ void Integral(){
 //C:\luis\HackerRank\ProyectEuler\euler019.cpp
 //Project Euler #19: Counting Sundays
 
-string D[] = { "" , "Lunes" , "Martes" , "Miercoles" , "Jueves" , "Viernes" , "Sabado" , "Domingo" , ""};
-string M[] = { "" , "Enero" , "Febrero" , "Marzo" , "Abril" , "Mayo" , "Junio" , "Julio" , "Agosto" , "Setiembre" , "Octubre" , "Noviembre" , "Diciembre" , "" };
+string D[] = { "" , "Monday" , "Tuesday" , "Wednesday" , "Thursday" , "Friday" , "Saturday" , "Sunday" , ""};
+string M[] = { "" , "January" , "February" , "March" , "April" , "May" , "June" , "July" , "August" , "September" , "October" , "November" , "December" , "" };
 ll Tot[] = { 0 , 31 , 28 , 31 , 30 , 31 , 30 , 31 , 31 , 30 , 31 , 30 , 31 , 0 };
 //1 Jan 1900 was a Monday.
-///En days Lunes  == 1 , Martes == 2 ..etc
-// modulus lunes = 1 , martes = 2 ..... saturday = 6 sunday = 0
+///In days Monday == 1 , Tuesday == 2 ..etc
+// modulus monday = 1 , tuesday = 2 ..... saturday = 6 sunday = 0
 // property the days of the week repeats every 400 years this because taking segments of years [ 0 400 > [ 400 800 ]...
 // number of day(including leap years) = (365*400 + 400/4-400/100+400/400) mod 7 = 0
 bool is_leap_year( ll year ){ return  ( ( ( year % 4 == 0 ) && ( year % 100 != 0) ) || ( year % 400 == 0) ); }
@@ -10399,8 +10399,8 @@ public class MyDate {
     public String month_name;
 
     public static int Tot[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 , 0 };
-    public static String D[] = { "","Lunes" , "Martes" , "Miercoles" , "Jueves" , "Viernes" , "Sabado" , "Domingo" , "" };
-    public static String M[] = { "","Enero" , "Febrero" , "Marzo" , "Abril" , "Mayo" , "Junio" , "Julio" , "Agosto" , "Setiembre" ,"Octubre" , "Noviembre" , "Diciembre" , "" };
+    public static String D[] = { "","Monday" , "Tuesday" , "Wednesday" , "Thursday" , "Friday" , "Saturday" , "Sunday" , "" };
+    public static String M[] = { "","January" , "February" , "March" , "April" , "May" , "June" , "July" , "August" , "September" ,"October" , "November" , "December" , "" };
 
     public MyDate() {
         this.day = 1;
@@ -10439,16 +10439,16 @@ public class MyDate {
 
     public String Weather_station() {
         /*
-        Las estaciones en Per\FA (hemisferio sur) :
-        Verano: del 22 de diciembre al 21 de marzo.
-        Oto\F1o: del 22 de marzo al 21 de junio.
+        Seasons in Peru (southern hemisphere):
+        Summer: December 22 to March 21.
+        Autumn: March 22 to June 21.
 
-        Invierno:del 22 de junio al 22 de septiembre.
-        Primavera: del 23 de septiembre al 21 de diciembre.
+        Winter: June 22 to September 22.
+        Spring: September 23 to December 21.
          */
         int []d = { 0 , 1, 21 , 22 , 21 , 22 , 22 , 23 , 21 , 22 , 31 , 0 };
         int []m = { 0 , 1 , 3 , 3  , 6  , 6  , 9  , 9  , 12 , 12 , 12 , 0 };
-        String station[] = { "Verano" , "Oto\F1o" , "Invierno" , "Primavera" , "Verano" };
+        String station[] = { "Summer" , "Autumn" , "Winter" , "Spring" , "Summer" };
         MyDate []f = new MyDate[11];
         for( int i = 0 ; i < 11 ; ++i )
             f[i] = new MyDate(d[i], m[i], year);
@@ -10461,7 +10461,7 @@ public class MyDate {
     public int ageInWeeks(MyDate f1, MyDate f2) {
         return (f2.dayCount() - f1.prevDate().dayCount()) / 7;
     }
-    // r == 1 Lunes , r == 2 Martes .....
+    // r == 1 Monday , r == 2 Tuesday .....
     public int dayOfWeekCount(int r) {
         int k = dayCount();
         return k/7 + ((k%7)>= r?1:0);
@@ -10640,8 +10640,8 @@ public class Main  {
 }
 
 // fractions c++
-//WARNING si vas a usar fracciones , esta estructura es un poco lenta comparada con double o long double
-// solo usar si es necesario evitar errores de precision
+//WARNING if you use fractions, this struct is a bit slow compared with double or long double
+// only use it when you must avoid precision errors
 struct frac{
 	ll num , den;
 	frac(){ num = den = 0;}
@@ -10676,10 +10676,10 @@ frac abs( frac &A ){ return frac( abs( A.num ) , abs( A.den ) );}
 /////////////////////////////////////////////////////////////////////////////////////////////
 	std::accumulate	
 	#include <numeric>
-	Descripcion : Devuelve la suma en un intervalo [a,b>
-	sintaxis : accumulate(numbers,numbers+3,init)
-	Ejemplo : para enteros accumulate( a , a + n , 0 );
-			para string strings , funciona como concatenacion  
+	Description : Returns the sum over an interval [a,b>
+	syntax : accumulate(numbers,numbers+3,init)
+	Example : for integers accumulate( a , a + n , 0 );
+			for strings, it works as concatenation  
 			int main()
 			{
 				vector< string > v ;
@@ -10996,7 +10996,7 @@ rl
 	map insert
 	http://www.cplusplus.com/reference/map/map/insert/
 /////////////////////////////////////////////////////////////////////////////////////////////			
-OJO iteradores begin rbegin etc
+NOTE iterators begin rbegin etc
 /////////////////////////////////////////////////////////////////////////////////////////////			
 	sscanf
 	char cad[ 1000 ];
@@ -11005,9 +11005,9 @@ OJO iteradores begin rbegin etc
 	puts( "" );
 	printing first digits of a double
 /////////////////////////////////////////////////////////////////////////////////////////////			
-OJO falta reemplazar insertion sort de algoritmos , esta mal !!!
+NOTE: TODO replace insertion sort in algorithms, it is wrong !!!
 ##########################  strncpy #################################
-strncpy(u,t[1024-L+i],L+i+1);//OJo poner el caracter 0 al final
+strncpy(u,t[1024-L+i],L+i+1);//Note: put the 0 character at the end
 #-----------------------------------------------------------------#
 
 vi inter( vi &a , vi&b ){//intersection of sorted arrays O(n)
@@ -11017,8 +11017,8 @@ vi inter( vi &a , vi&b ){//intersection of sorted arrays O(n)
 	return c;
 }
 
-// agregar simplex
-// arreglar roman numerals
+// add simplex
+// fix roman numerals
 // 3D convex hull
 // calculator
 ll f( int a , int b ){
@@ -11089,7 +11089,7 @@ int g( int a , int b ){
 	return b/a;
 }
 */
-// falta knapsack con backtracking
+// TODO: knapsack with backtracking
 int firstLess( vi v , int x ){
 	vector< int > :: reverse_iterator it = upper_bound( rall( v ) , x , greater< int >() );
 	if( it != v.rend() ) return *it;
